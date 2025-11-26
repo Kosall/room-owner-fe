@@ -29,7 +29,7 @@ export interface adminAreaResponse{
 export class AddressService {
 private http=inject(HttpClient);
 private base=`${environment.addressApiUrl}/api/admin-areas/thin`;
- private base2=`${environment.roomApiUrl}/api/rooms/search/pagination?size=10`;
+//  private base2=`${environment.apiUrl}/api/rooms/search/pagination?size=10`;
 
 ///rooms/search/pagination
   constructor() { }
@@ -70,5 +70,8 @@ getVillages(communeCode:string):Observable<adminAreaResponse[]>{
 
     return this.http.get<Page<Room>>(this.base,{params:buildParams(param)});
 
+  }
+   create(body: any) : Observable<Room>{
+    return this.http.post<Room>(this.base + "/api/rooms", body);
   }
 }

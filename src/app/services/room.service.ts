@@ -13,6 +13,7 @@ import { buildParams } from '../core/http/utils';
 export class RoomService {
 private http=inject(HttpClient);
 private base=`${environment.apiUrl}`;
+private baseOn=`${environment.roomServiceURL}`;
 
 ///rooms/search/pagination
   constructor() { }
@@ -21,7 +22,11 @@ private base=`${environment.apiUrl}`;
   list(param?:RoomListParams):Observable<Page<Room>>{
 
 
-    return this.http.get<Page<Room>>(this.base+"/search/pagination?size=10",{params:buildParams(param)});
+    return this.http.get<Page<Room>>(this.baseOn+"/api/rooms/search/pagination?size=10",{params:buildParams(param)});
 
   }
+  create(body: any) : Observable<Room>{
+    return this.http.post<Room>(this.base + "/api/rooms", body);
+  }
+   
 }

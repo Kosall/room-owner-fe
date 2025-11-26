@@ -3,12 +3,11 @@ import { PropertiesHeaderComponent } from '../properties-header/properties-heade
 import { PropertiesGridComponent } from '../properties-grid/properties-grid.component';
 import { PropertiesListComponent } from '../properties-list/properties-list.component';
 import { PaginationComponent } from '../pagination/pagination.component';
-import { PropertiesSidebarComponent } from '../properties-sidebar/properties-sidebar.component';
 import { RoomListParams } from '../../models/room-list-params';
 
 @Component({
   selector: 'app-section',
-  imports: [PropertiesHeaderComponent,PropertiesGridComponent,PropertiesListComponent,PaginationComponent,PropertiesSidebarComponent],
+  imports: [PropertiesHeaderComponent,PropertiesGridComponent,PropertiesListComponent,PaginationComponent],
   templateUrl: './section.component.html',
   styleUrl: './section.component.css'
 })
