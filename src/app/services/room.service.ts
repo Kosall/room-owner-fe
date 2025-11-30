@@ -12,7 +12,7 @@ import { buildParams } from '../core/http/utils';
 })
 export class RoomService {
 private http=inject(HttpClient);
-private base=`${environment.apiUrl}`;
+private base=`${environment.apiUrl}/api/rooms`;
 private baseOn=`${environment.roomServiceURL}`;
 
 ///rooms/search/pagination
@@ -22,11 +22,19 @@ private baseOn=`${environment.roomServiceURL}`;
   list(param?:RoomListParams):Observable<Page<Room>>{
 
 
-    return this.http.get<Page<Room>>(this.baseOn+"/api/rooms/search/pagination?size=10",{params:buildParams(param)});
+    return this.http.get<Page<Room>>(this.base,{params:buildParams(param)});
 
   }
   create(body: any) : Observable<Room>{
-    return this.http.post<Room>(this.base + "/api/rooms", body);
+    return this.http.post<Room>(this.base , body);
   }
-   
+  update(id: string, body: Room): Observable<Room> {
+    return this.http.patch<Room>(`${this.base}/${id}`, body);
+  }
+
+  getById(id :string):Observable<Room>{
+    return this.http.get<Room>(`${this.base}/${id}`);
+
+  }
+  
 }

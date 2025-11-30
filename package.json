@@ -1,5 +1,5 @@
 {
-  "name": "room-service-fe",
+  "name": "room-owner-service-fe",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",

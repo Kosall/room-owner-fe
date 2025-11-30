@@ -4,21 +4,29 @@ import { PropertiesDetailComponent } from './components/properties-detail/proper
 import { RoomCreateComponent } from './components/room-create/room-create.component';
 import { RoomFormComponent } from './components/room-form/room-form.component';
 import { RoomDetailComponent } from './components/room-detail/room-detail.component';
+import { RoomEditComponent } from './components/room-edit/room-edit.component';
+import { RoomListComponent } from './components/room-list/room-list.component';
 
 export const routes: Routes = [
     {
         path: '', redirectTo: 'rooms', pathMatch: 'full'
     },
-    {
-        path: 'properties', component: SectionComponent
-    },
-    {
-        path: 'properties/:id', component: PropertiesDetailComponent
+    
+     {
+        path: 'rooms', component: RoomListComponent
     },
     {
         path:'rooms/new',component:RoomCreateComponent
     }
     ,
+    
+    {
+        path: 'rooms/:id', component: RoomDetailComponent
+    },
+    {
+        path: 'rooms/:id/edit', component: RoomEditComponent
+    },
+    
     {
         path: '**', redirectTo: 'properties'
     },

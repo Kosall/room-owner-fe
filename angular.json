@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/room-service-fe",
+            "outputPath": "dist/room-owner-service-fe",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
