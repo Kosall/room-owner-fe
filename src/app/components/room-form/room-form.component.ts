@@ -12,6 +12,7 @@ import { AddressService } from '../../services/address.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { of } from 'rxjs';
 import { startWith, switchMap, tap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 type RoomType = 'SINGLE' | 'DOUBLE' | 'STUDIO';
 type PropertyType = 'APARTMENT' | 'HOUSE' | 'CONDO' | 'TOWNHOUSE' | 'COMMERCIAL';
 type GenderPreference = 'MALE' | 'FEMALE' | 'NO_PREFERENCE';
@@ -27,6 +28,7 @@ export class RoomFormComponent {
   private facebook=inject(FormBuilder);
   private address=inject(AddressService);
   private destroyRef=inject(DestroyRef);
+  private router=inject(Router);
  // Signals (Angular 19)
   mode = input<'create' | 'update'>('create');
   value = input<any | null>(null);
@@ -39,6 +41,7 @@ export class RoomFormComponent {
   propertyTypes: PropertyType[] = ['APARTMENT', 'HOUSE', 'CONDO', 'TOWNHOUSE', 'COMMERCIAL'];
   genderPrefs: GenderPreference[] = ['MALE', 'FEMALE', 'NO_PREFERENCE'];
   statuses: RoomStatus[] = ['AVAILABLE', 'RENTED', 'HIDDEN'];
+  isSubmitted=false;
 
   // address reference lists (bound in template with @for)
   provinces: Array<{ code: string; nameEn: string }> = [];
@@ -55,7 +58,7 @@ export class RoomFormComponent {
     name: ['', Validators.required],
     description: [''],
 
-    price: [null],
+    price: [null,[Validators.required,Validators.min(0.01)]],
     currencyCode: ['USD', Validators.required],
 
     floor: [null],
@@ -171,7 +174,7 @@ export class RoomFormComponent {
   provinceCtrl.valueChanges
     .pipe(
       startWith(provinceCtrl.value ?? ''),
-      tap(() => {
+      tap((code) => {
         districtCtrl.enable();
         communeCtrl.disable();
         villageCtrl.disable();
@@ -182,6 +185,10 @@ export class RoomFormComponent {
 
         this.communes = [];
         this.villages = [];
+        const selected=this.provinces.find(p=>p.code===code);
+        this.addr.patchValue(
+          {proviceName:selected?.nameEn ?? ''},
+          {emitEvent:false});
       }),
       switchMap(code => code ? this.address.getDistricts(code) : of([])),
       takeUntilDestroyed(this.destroyRef)
@@ -192,7 +199,7 @@ export class RoomFormComponent {
   districtCtrl.valueChanges
     .pipe(
       startWith(districtCtrl.value ?? ''),
-      tap(() => {
+      tap((code) => {
         communeCtrl.enable();
         villageCtrl.disable();
 
@@ -200,6 +207,12 @@ export class RoomFormComponent {
         villageCtrl.setValue('');
 
         this.villages = [];
+        const selected=this.districts.find(d=>d.code===code);
+        this.addr.patchValue(
+          {districtName:selected?.nameEn ?? ''},
+          {emitEvent:false});
+
+        
       }),
       switchMap(code => code ? this.address.getCommune(code) : of([])),
       takeUntilDestroyed(this.destroyRef)
@@ -210,14 +223,31 @@ export class RoomFormComponent {
   communeCtrl.valueChanges
     .pipe(
       startWith(communeCtrl.value ?? ''),
-      tap(() => {
+      tap((code) => {
         villageCtrl.enable();
-        villageCtrl.setValue('');
+        villageCtrl.setValue('',{emitEvent:false});
+         const selected=this.communes.find(c=>c.code===code);
+        this.addr.patchValue(
+          {communeName:selected?.nameEn ?? ''},
+          {emitEvent:false});
       }),
       switchMap(code => code ? this.address.getVillages(code) : of([])),
       takeUntilDestroyed(this.destroyRef)
     )
     .subscribe(list => this.villages = list);
+    villageCtrl.valueChanges
+    .pipe(
+      startWith(villageCtrl.value ?? ''),
+      tap(code => {
+        const selected = this.villages.find(v => v.code === code);
+        this.addr.patchValue(
+          { villageName: selected?.nameEn ?? '' },
+          { emitEvent: false }
+        );
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    )
+    .subscribe();
 
   // 6) patch if update mode
   if (this.mode() === 'update' && this.value()) {
@@ -326,6 +356,7 @@ export class RoomFormComponent {
 
   // ---------- Submit ----------
   submit() {
+    this.isSubmitted=true;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -425,6 +456,12 @@ export class RoomFormComponent {
     }
     //console.log(body);
   }
-
+  isInvalid(path:string):boolean{
+    const crl=this.form.get(path);
+    return !!crl && crl.invalid && (crl.touched || this.isSubmitted);
+  }
+goBack(){
+  this.router.navigate(['/rooms']);
+}
 
 }

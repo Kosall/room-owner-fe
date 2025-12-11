@@ -34,11 +34,21 @@
       <div class="row g-2">
         <div class="col-12 col-md-4">
           <label class="form-label">Owner ID *</label>
-          <input class="form-control" formControlName="ownerId" placeholder="owner id">
+          <input class="form-control" formControlName="ownerId" placeholder="owner id"
+           [ngClass]="{ 'is-invalid': isInvalid('ownerId') }"
+          >
+           <div class="invalid-feedback" *ngIf="isInvalid('ownerId')">
+            Owner ID is required.
+          </div>
         </div>
         <div class="col-12 col-md-4">
           <label class="form-label">Name *</label>
-          <input class="form-control" formControlName="name" placeholder="Room name">
+          <input class="form-control" formControlName="name" placeholder="Room name"
+           [ngClass]="{ 'is-invalid': isInvalid('name') }"
+          >
+           <div class="invalid-feedback" *ngIf="isInvalid('name')">
+            Room Name is required.
+          </div>
         </div>
         <div class="col-12">
           <label class="form-label">Description</label>
@@ -52,7 +62,16 @@
       <div class="row g-2">
         <div class="col-6 col-md-3">
           <label class="form-label">Price</label>
-          <input type="number" class="form-control" formControlName="price" placeholder="0">
+          <input type="number" class="form-control" formControlName="price" placeholder="0"
+          [ngClass]="{ 'is-invalid': isInvalid('price') }"
+          
+          >
+          <span *ngIf="form.get('price')?.hasError('required')" class="validate">
+              Price is required.
+          </span>
+          <span *ngIf="form.get('price')?.hasError('min')" class="validate">
+              Price must be greater than 0.
+          </span>
         </div>
         <div class="col-6 col-md-3">
           <label class="form-label">Currency *</label>
@@ -73,12 +92,17 @@
         </div>
         <div class="col-6 col-md-3">
           <label class="form-label">Property Type *</label>
-          <select class="form-select" formControlName="propertyType">
+          <select class="form-select" formControlName="propertyType"
+           [ngClass]="{ 'is-invalid': isInvalid('propertyType') }"
+          >
             <option value="">-- Select --</option>
             @for (t of propertyTypes; track t) {
               <option [value]="t">{{ t }}</option>
             }
           </select>
+           <div class="invalid-feedback" *ngIf="isInvalid('propertyType')">
+            Property Type is required.
+          </div>
         </div>
       </div>
 
@@ -147,20 +171,7 @@
         </div>
       </div>
 
-      <div class="row g-2 mt-1">
-        <div class="col-12 col-md-3">
-          <input class="form-control" formControlName="provinceName" placeholder="Province Name">
-        </div>
-        <div class="col-12 col-md-3">
-          <input class="form-control" formControlName="districtName" placeholder="District Name">
-        </div>
-        <div class="col-12 col-md-3">
-          <input class="form-control" formControlName="communeName" placeholder="Commune Name">
-        </div>
-        <div class="col-12 col-md-3">
-          <input class="form-control" formControlName="villageName" placeholder="Village Name">
-        </div>
-      </div>
+      
 
       <div class="row g-2 mt-1">
         <div class="col-12 col-md-4">
@@ -330,11 +341,24 @@
       <textarea rows="4" class="form-control" formControlName="extraAttributesText" placeholder='{"key":"value"}'></textarea>
       <small class="text-muted">Parsed into <code>extraAttributes</code> on submit.</small>
     </div>
+   <div class="d-flex justify-content-between align-items-center mt-4">
 
-    <div class="d-grid gap-2 f-1" style="float: right; margin: 0; padding: 0;">
-      <button type="submit" class="btn btn-primary fi-1" style="width: 100px; height: 25px; padding: 0; margin: 0;">
+      <!-- Back Button -->
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm px-3"
+        (click)="goBack()">
+        ← Back
+      </button>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        class="btn btn-primary btn-sm px-4"
+        [disabled]="form.invalid">
         {{ mode() === 'create' ? 'Create Room' : 'Update Room' }}
       </button>
+
     </div>
   </div>
 </form>

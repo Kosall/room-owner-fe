@@ -16,6 +16,7 @@ declare var bootstrap:any;
 export class RoomCreateComponent {
   private roomService = inject(RoomService);
   private router = inject(Router);
+  private snackBar=inject(MatSnackBar);
 
   @ViewChild('roomToast') toastElement!:ElementRef;
  toastMessage='';
@@ -33,14 +34,23 @@ export class RoomCreateComponent {
     this.roomService.create(body).subscribe({
       next: created => {
         // navigate to detail page
-       
+        this.snackBar.open('Room created successfully', 'Close', {
+          duration: 3000,
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom'
+        });
         this.router.navigate(['/rooms', created.id]); /* /rooms/id */
-         this.loadToast("Room created successfully!!",3000);
+
         
       },
       error: err => {
         console.error('Create failed', err);
-        alert('Failed to create room.');
+        this.snackBar.open('Failed to create room', 'Close', {
+          duration: 4000,
+          panelClass: ['snack-error'], // optional custom style
+          horizontalPosition: 'center',
+          verticalPosition: 'bottom'
+        });
       }
     });
     
