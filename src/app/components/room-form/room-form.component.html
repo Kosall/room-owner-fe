@@ -1,7 +1,6 @@
 
-<form class="properties-sidebar " [formGroup]="form" (ngSubmit)="submit()">
-  <div class="filter-widget ">
-    <h5 class="filter-title ">{{ mode() === 'create' ? 'Create Room' : 'Update Room' }}</h5>
+<form class="properties-sidebar" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="filter-widget">
 
     <!-- Audit / ID (disabled display) -->
     <div class="filter-section">
@@ -34,20 +33,26 @@
       <div class="row g-2">
         <div class="col-12 col-md-4">
           <label class="form-label">Owner ID *</label>
-          <input class="form-control" formControlName="ownerId" placeholder="owner id"
-           [ngClass]="{ 'is-invalid': isInvalid('ownerId') }"
-          >
-           <div class="invalid-feedback" *ngIf="isInvalid('ownerId')">
-            Owner ID is required.
+          <input class="form-control" 
+          formControlName="ownerId" 
+          placeholder="owner id"
+          [ngClass]="{ 'is-invalid': isInvalid('ownerId') }">
+          <div class="invalid-feedback">
+            @if (isInvalid('ownerId')) {
+              Owner ID is required.
+            }
           </div>
         </div>
         <div class="col-12 col-md-4">
           <label class="form-label">Name *</label>
-          <input class="form-control" formControlName="name" placeholder="Room name"
-           [ngClass]="{ 'is-invalid': isInvalid('name') }"
-          >
-           <div class="invalid-feedback" *ngIf="isInvalid('name')">
-            Room Name is required.
+          <input class="form-control" 
+          formControlName="name" 
+          placeholder="Room name"
+          [ngClass]="{ 'is-invalid': isInvalid('name') }">
+          <div class="invalid-feedback">
+            @if (isInvalid('name')) {
+              Room Name is required.
+            }
           </div>
         </div>
         <div class="col-12">
@@ -62,16 +67,25 @@
       <div class="row g-2">
         <div class="col-6 col-md-3">
           <label class="form-label">Price</label>
-          <input type="number" class="form-control" formControlName="price" placeholder="0"
-          [ngClass]="{ 'is-invalid': isInvalid('price') }"
-          
-          >
-          <span *ngIf="form.get('price')?.hasError('required')" class="validate">
-              Price is required.
-          </span>
-          <span *ngIf="form.get('price')?.hasError('min')" class="validate">
-              Price must be greater than 0.
-          </span>
+          <input type="number" 
+          class="form-control" 
+          formControlName="price" 
+          placeholder="0"
+          [ngClass]="{ 'is-invalid': isInvalid('price') }">
+
+          <div class="invalid-feedback d-block">
+            @if (isInvalid('price')) {
+
+              @if (form.get('price')?.hasError('required')) {
+                <span>Price is required.</span>
+              }
+
+              @if (form.get('price')?.hasError('min')) {
+                <span>Price must be greater than 0.</span>
+              }
+            }
+          </div>
+
         </div>
         <div class="col-6 col-md-3">
           <label class="form-label">Currency *</label>
@@ -92,15 +106,16 @@
         </div>
         <div class="col-6 col-md-3">
           <label class="form-label">Property Type *</label>
-          <select class="form-select" formControlName="propertyType"
-           [ngClass]="{ 'is-invalid': isInvalid('propertyType') }"
+          <select class="form-select" 
+          formControlName="propertyType"
+          [ngClass]="{ 'is-invalid': isInvalid('propertyType') }"
           >
             <option value="">-- Select --</option>
             @for (t of propertyTypes; track t) {
               <option [value]="t">{{ t }}</option>
             }
           </select>
-           <div class="invalid-feedback" *ngIf="isInvalid('propertyType')">
+          <div class="invalid-feedback" *ngIf="isInvalid('propertyType')">
             Property Type is required.
           </div>
         </div>
@@ -170,8 +185,6 @@
           </select>
         </div>
       </div>
-
-      
 
       <div class="row g-2 mt-1">
         <div class="col-12 col-md-4">
@@ -341,7 +354,13 @@
       <textarea rows="4" class="form-control" formControlName="extraAttributesText" placeholder='{"key":"value"}'></textarea>
       <small class="text-muted">Parsed into <code>extraAttributes</code> on submit.</small>
     </div>
-   <div class="d-flex justify-content-between align-items-center mt-4">
+
+    <!-- <div class="d-grid gap-2">
+      <button type="submit" class="btn btn-primary">
+        {{ mode() === 'create' ? 'Create Room' : 'Update Room' }}
+      </button>
+    </div> -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
 
       <!-- Back Button -->
       <button

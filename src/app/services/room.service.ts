@@ -4,8 +4,9 @@ import { RoomListParams } from '../models/room-list-params';
 import { Observable } from 'rxjs';
 import { Page } from '../models/page';
 import { Room } from '../models/room';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { buildParams } from '../core/http/utils';
+import { UploadSummary } from '../models/upload-summary';
 
 @Injectable({
   providedIn: 'root'
@@ -35,6 +36,18 @@ private baseOn=`${environment.roomServiceURL}`;
   getById(id :string):Observable<Room>{
     return this.http.get<Room>(`${this.base}/${id}`);
 
+  }
+  uploadExcel(file: File, dryRun: boolean): Observable<UploadSummary> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const params = new HttpParams().set('dryRun', String(dryRun));
+
+    return this.http.post<UploadSummary>(
+      `${this.base}/upload-excel`,
+      formData,
+      { params }
+    );
   }
   
 }

@@ -28,7 +28,7 @@ export interface adminAreaResponse{
 })
 export class AddressService {
 private http=inject(HttpClient);
-private base=`${environment.addressApiUrl}/api/admin-areas/thin`;
+private base=`${environment.addressApiUrl}/api/admin-areas/slim`;
 //  private base2=`${environment.apiUrl}/api/rooms/search/pagination?size=10`;
 
 ///rooms/search/pagination

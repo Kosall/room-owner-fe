@@ -6,6 +6,7 @@ import { RoomFormComponent } from './components/room-form/room-form.component';
 import { RoomDetailComponent } from './components/room-detail/room-detail.component';
 import { RoomEditComponent } from './components/room-edit/room-edit.component';
 import { RoomListComponent } from './components/room-list/room-list.component';
+import { RoomUploadComponent } from './components/room-upload/room-upload.component';
 
 export const routes: Routes = [
     {
@@ -19,7 +20,9 @@ export const routes: Routes = [
         path:'rooms/new',component:RoomCreateComponent
     }
     ,
-    
+    {
+        path:'rooms/upload',component:RoomUploadComponent
+    },
     {
         path: 'rooms/:id', component: RoomDetailComponent
     },
